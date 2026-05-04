@@ -187,7 +187,7 @@ export function SearchPalette({ open, onOpenChange }: SearchPaletteProps) {
                 </div>
               ) : results.length === 0 ? (
                 <div className="px-4 py-8 text-center text-base text-text-dim">
-                  Sin resultados para <span className="font-medium text-text">"{debounced}"</span>
+                  Sin resultados para <span className="font-medium text-text">&ldquo;{debounced}&rdquo;</span>
                 </div>
               ) : (
                 groups.map(group => (

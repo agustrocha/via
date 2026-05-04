@@ -1,4 +1,5 @@
 import type { VehicleLocation, VehicleTrackingProvider } from './vehicle-tracking.provider'
+import { MockVehicleTrackingProvider } from './mock-vehicle-tracking.provider'
 
 // Placeholder para la integración real con Webfleet.
 // Implementar cuando se obtengan las credenciales y la documentación de la API.
@@ -43,6 +44,5 @@ export function createVehicleTrackingProvider(): VehicleTrackingProvider {
   }
 
   // Cae al mock si no hay credenciales configuradas
-  const { MockVehicleTrackingProvider } = require('./mock-vehicle-tracking.provider')
   return new MockVehicleTrackingProvider()
 }

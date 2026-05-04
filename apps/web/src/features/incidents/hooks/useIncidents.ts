@@ -6,7 +6,6 @@ import {
   fetchIncidentById,
   createIncident,
   resolveIncident,
-  updateIncidentStatus,
 } from '@/infrastructure/repositories/incidents.repository'
 import type { IncidentFilters } from '@/domain/incidents/incident.types'
 import type { IncidentFormValues } from '../schemas/incident.schema'

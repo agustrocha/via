@@ -27,7 +27,7 @@ export function ServiceTimeline({ events }: ServiceTimelineProps) {
 
   return (
     <ol className="relative ml-3 border-l border-line">
-      {events.map((event, idx) => (
+      {events.map((event) => (
         <li key={event.id} className="mb-5 ml-4 last:mb-0">
           {/* Punto */}
           <span

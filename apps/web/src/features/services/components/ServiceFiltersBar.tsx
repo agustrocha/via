@@ -29,7 +29,7 @@ export function ServiceFiltersBar({ filters, onFiltersChange }: ServiceFiltersBa
         placeholder="Buscar código, origen, destino…"
         value={filters.search ?? ''}
         onChange={(e) => {
-          const { search: _, ...rest } = filters
+          const { search: _search, ...rest } = filters
           onFiltersChange(e.target.value ? { ...rest, search: e.target.value } : rest)
         }}
         className="w-56"
@@ -40,7 +40,7 @@ export function ServiceFiltersBar({ filters, onFiltersChange }: ServiceFiltersBa
         type="date"
         value={filters.date ? filters.date.toISOString().split('T')[0] : ''}
         onChange={(e) => {
-          const { date: _, ...rest } = filters
+          const { date: _date, ...rest } = filters
           onFiltersChange(e.target.value ? { ...rest, date: new Date(e.target.value) } : rest)
         }}
         className="w-36"
@@ -50,7 +50,7 @@ export function ServiceFiltersBar({ filters, onFiltersChange }: ServiceFiltersBa
       <select
         value={filters.status ?? ''}
         onChange={(e) => {
-          const { status: _, ...rest } = filters
+          const { status: _status, ...rest } = filters
           onFiltersChange(e.target.value ? { ...rest, status: e.target.value as NonNullable<ServiceFilters['status']> } : rest)
         }}
         className="h-[30px] rounded-sm border border-line bg-bg-elev px-2 text-base text-text
@@ -68,7 +68,7 @@ export function ServiceFiltersBar({ filters, onFiltersChange }: ServiceFiltersBa
           type="checkbox"
           checked={filters.unassignedOnly ?? false}
           onChange={(e) => {
-            const { unassignedOnly: _, ...rest } = filters
+            const { unassignedOnly: _unassigned, ...rest } = filters
             onFiltersChange(e.target.checked ? { ...rest, unassignedOnly: true } : rest)
           }}
           className="h-3.5 w-3.5 accent-accent"

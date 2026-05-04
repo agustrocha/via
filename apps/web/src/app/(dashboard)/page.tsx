@@ -545,7 +545,7 @@ export default function DashboardPage() {
                     No hay actividad reciente registrada.
                   </p>
                 ) : (
-                  activity.map((ev, i) => {
+                  activity.map((ev) => {
                     const tone = activityTone(ev.type)
                     const toneIcon: Record<string, string> = {
                       crit:    'bg-crit-soft text-crit-text',

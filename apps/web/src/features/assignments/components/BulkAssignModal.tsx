@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { Button } from '@/shared/components/ui/Button'
-import { AssignmentConflictAlert } from './AssignmentConflictAlert'
 import { useAssignService } from '../hooks/useAssignService'
 import { useVehicles } from '@/features/vehicles/hooks/useVehicles'
 import { useDrivers } from '@/features/drivers/hooks/useDrivers'
@@ -27,9 +26,8 @@ export function BulkAssignModal({ open, onOpenChange, services, onDone }: BulkAs
   const { data: drivers  = [] } = useDrivers({ status: 'available' })
   const assignMutation          = useAssignService()
 
-  const maxPax       = Math.max(...services.map(s => s.passengerCount), 0)
-  const selectedDriver  = drivers.find((d: Driver)   => d.id === driverId)   as Driver   | undefined
-  const selectedVehicle = vehicles.find((v: Vehicle) => v.id === vehicleId)  as Vehicle  | undefined
+  const maxPax          = Math.max(...services.map(s => s.passengerCount), 0)
+  const selectedVehicle = vehicles.find((v: Vehicle) => v.id === vehicleId) as Vehicle | undefined
 
   const capacityWarning =
     selectedVehicle && selectedVehicle.capacity < maxPax
